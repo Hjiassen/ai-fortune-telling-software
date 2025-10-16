@@ -14,6 +14,7 @@ class Settings:
     
     # OpenAI 配置
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    OPENAI_BASE_URL: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
     
     # 应用配置
     APP_NAME: str = os.getenv("APP_NAME", "AI生辰八字算命系统")

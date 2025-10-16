@@ -7,11 +7,13 @@ class OpenAIService:
     
     def __init__(self):
         self.api_key = settings.OPENAI_API_KEY
+        self.base_url = settings.OPENAI_BASE_URL
         self.client = None
         if self.api_key and self.api_key.strip():
             try:
-                print(self.api_key)
-                self.client = openai.OpenAI(base_url="https://aihubmix.com/v1", api_key=self.api_key)
+                print(f"API Key: {self.api_key}")
+                print(f"Base URL: {self.base_url}")
+                self.client = openai.OpenAI(base_url=self.base_url, api_key=self.api_key)
             except Exception as e:
                 print(f"OpenAI 客户端初始化失败: {e}")
                 self.client = None
