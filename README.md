@@ -55,6 +55,8 @@ ACCESS_TOKEN_EXPIRE_MINUTES=30
 # OpenAI 配置
 OPENAI_API_KEY=your-openai-api-key-here
 OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-3.5-turbo
+OPENAI_ANALYSIS_MODEL=gpt-3.5-turbo
 
 # 应用配置
 APP_NAME=AI生辰八字算命系统
@@ -132,6 +134,17 @@ AIFortuneTellingSystem/
 - 健康运势分析
 - 财运分析
 - 总体运势建议
+
+### 模型配置
+
+系统支持灵活的模型配置：
+
+- `OPENAI_MODEL` - 用于咨询建议功能的模型（默认：gpt-3.5-turbo）
+- `OPENAI_ANALYSIS_MODEL` - 用于八字分析功能的模型（默认：gpt-3.5-turbo）
+
+支持的模型示例：
+- OpenAI官方：`gpt-3.5-turbo`, `gpt-4`, `gpt-4-turbo`
+- 第三方兼容：`DeepSeek-V3`, `claude-3-sonnet` 等
 
 ## 部署说明
 

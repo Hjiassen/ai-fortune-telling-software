@@ -8,11 +8,15 @@ class OpenAIService:
     def __init__(self):
         self.api_key = settings.OPENAI_API_KEY
         self.base_url = settings.OPENAI_BASE_URL
+        self.analysis_model = settings.OPENAI_ANALYSIS_MODEL
+        self.consultation_model = settings.OPENAI_MODEL
         self.client = None
         if self.api_key and self.api_key.strip():
             try:
                 print(f"API Key: {self.api_key}")
                 print(f"Base URL: {self.base_url}")
+                print(f"Analysis Model: {self.analysis_model}")
+                print(f"Consultation Model: {self.consultation_model}")
                 self.client = openai.OpenAI(base_url=self.base_url, api_key=self.api_key)
             except Exception as e:
                 print(f"OpenAI 客户端初始化失败: {e}")
@@ -30,7 +34,7 @@ class OpenAIService:
         print(prompt)
         try:
             response = self.client.chat.completions.create(
-                model="DeepSeek-V3",
+                model=self.analysis_model,
                 messages=[
                     {
                         "role": "system",
@@ -147,7 +151,7 @@ class OpenAIService:
         
         try:
             response = self.client.chat.completions.create(
-                model="gpt-3.5-turbo",
+                model=self.consultation_model,
                 messages=[
                     {
                         "role": "system",

@@ -15,6 +15,9 @@ ACCESS_TOKEN_EXPIRE_MINUTES=30
 
 # OpenAI 配置
 OPENAI_API_KEY=your-openai-api-key-here
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-3.5-turbo
+OPENAI_ANALYSIS_MODEL=gpt-3.5-turbo
 
 # 应用配置
 APP_NAME=AI生辰八字算命系统
